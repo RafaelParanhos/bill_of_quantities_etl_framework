@@ -100,10 +100,6 @@ def data3():
             'color': 'color3'
         }
 
-@pytest.fixture
-def project_name():
-    return 'test_project'
-
 def assert_row_matches(expected, actual):
     for key, expected_value in expected.items():
         actual_value = actual[key]
