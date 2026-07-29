@@ -1,6 +1,6 @@
 import os
 from airflow.sdk import get_current_context, Variable
-from common.constants import get_workdir, get_dwg_folder, ODA_EXE
+from common.constants import get_workdir, get_input_folder, ODA_EXE
 
 
 def convert_dwg_to_dxf(project_name):
@@ -11,7 +11,7 @@ def convert_dwg_to_dxf(project_name):
     import subprocess
 
     WORKDIR = get_workdir()
-    DWG_FOLDER = get_dwg_folder()
+    DWG_FOLDER = get_input_folder()
 
     context = get_current_context()
     run_id_safe = re.sub(r"[^A-Za-z0-9_.-]", "_", context["run_id"])
