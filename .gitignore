@@ -1,0 +1,65 @@
+# Python / Virtual Environment
+airflow_venv/
+venv/
+env/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.coverage
+htmlcov/
+*.so
+*.dylib
+*.dll
+
+# Airflow
+*.db
+*.sqlite3
+airflow-webserver.pid
+logs/
+*.log
+unittests.cfg
+airflow.cfg
+.airflowignore
+
+# Large files
+*.deb
+*.zip
+*.tar.gz
+*.tgz
+*.rar
+*.7z
+*.iso
+*.mp4
+*.avi
+*.mov
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment variables
+.env
+.venv
+
+# Secrets
+simple_auth_manager_passwords.json.generated
+airflow.cfg.save*
+
+# Runtime logs/pid/sqlite sidecar files
+airflow-*.err
+airflow-*.out
+airflow-*.pid
+*.db-shm
+*.db-wal
+
+# Business/data files — local only
+data/
