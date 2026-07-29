@@ -1,6 +1,6 @@
 import os
 from airflow.sdk import get_current_context, Variable
-from common.constants import get_workdir, get_input_folder, ODA_EXE
+from dags.common.constants import get_workdir, get_input_folder, ODA_EXE
 
 
 def convert_dwg_to_dxf(project_name):
