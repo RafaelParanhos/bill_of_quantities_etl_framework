@@ -100,14 +100,6 @@ def data3():
             'color': 'color3'
         }
 
-def assert_row_matches(expected, actual):
-    for key, expected_value in expected.items():
-        actual_value = actual[key]
-        if isinstance(expected_value, float):
-            assert actual_value == pytest.approx(expected_value, abs=1e-4)
-        else:
-            assert actual_value == expected_value
-
 
 def test_get_db_connection(monkeypatch):
     mock_get_connection = MagicMock(return_value=MagicMock(host="/some/base/path"))
@@ -163,7 +155,7 @@ def test_load_to_duckdb_schema_creation(tmp_path, monkeypatch):
     assert set(column_names['column_name']) == set(all_columns)
     assert result == 0
 
-def test_load_to_duckdb_row_insertion(tmp_path, monkeypatch, data1, data2, project_name):
+def test_load_to_duckdb_row_insertion(tmp_path, monkeypatch, data1, data2, project_name, assert_row_matches):
     monkeypatch.setattr("dags.common.database.BaseHook.get_connection", lambda conn_id: MagicMock(host=str(tmp_path)))
 
     data = [data1, data2]
@@ -182,7 +174,7 @@ def test_load_to_duckdb_row_insertion(tmp_path, monkeypatch, data1, data2, proje
     assert result == 0
     assert len(test_table_df) == 2
 
-def test_load_to_duckdb_rewriting_tables(tmp_path, monkeypatch, data1, data2, data3, project_name):
+def test_load_to_duckdb_rewriting_tables(tmp_path, monkeypatch, data1, data2, data3, project_name, assert_row_matches):
     monkeypatch.setattr("dags.common.database.BaseHook.get_connection", lambda conn_id: MagicMock(host=str(tmp_path)))
 
     data = [data1, data2]
@@ -203,7 +195,7 @@ def test_load_to_duckdb_rewriting_tables(tmp_path, monkeypatch, data1, data2, da
     assert len(test_table_df) == 1
     assert test_table_df[0]['project_name'] == project_name
 
-def test_load_to_duckdb_not_rewriting_tables(tmp_path, monkeypatch, data1, data2, data3, project_name):
+def test_load_to_duckdb_not_rewriting_tables(tmp_path, monkeypatch, data1, data2, data3, project_name, assert_row_matches):
     monkeypatch.setattr("dags.common.database.BaseHook.get_connection", lambda conn_id: MagicMock(host=str(tmp_path)))
 
     data = [data1, data2]
