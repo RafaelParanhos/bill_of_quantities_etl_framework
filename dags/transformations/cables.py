@@ -1,4 +1,4 @@
-from common.database import close_db_connection, get_db_connection
+from dags.common.database import close_db_connection, get_db_connection
 
 def boq_transformations_cables(project_name):
     """ Gets cable data from the main database and returns a dictionary with the quantity in meters for each type of cable, the 10 longest DC cables and the number of ducts for each type. """

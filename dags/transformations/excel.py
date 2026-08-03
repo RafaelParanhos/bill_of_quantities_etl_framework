@@ -1,6 +1,6 @@
 import pandas as pd
 from datetime import datetime
-from common.constants import get_workdir, get_main_dest_folder
+from dags.common.constants import get_workdir, get_main_dest_folder, get_manifest_path
 import os
 import json
 from airflow.sdk import get_current_context, Variable
@@ -28,12 +28,12 @@ def load_to_excel(number_of_structures, processed_cable_data, project_name):
     local_xlsx_path = os.path.join(work_dir, filename)
 
     with pd.ExcelWriter(local_xlsx_path) as writer:
-        ac_cables_group.to_excel(writer, sheet_name='AC Trenches (m)', index=False)
+        ac_cables_group.to_excel(writer, sheet_name='AC Cables (m)', index=False)
         dc_cables_group.to_excel(writer, sheet_name='DC Cables (m)', index=False)
         longest_DC_cables.to_excel(writer, sheet_name='Longest DC Cables (m)', index=False)
         dc_ducts_group.to_excel(writer, sheet_name='DC Ducts (m)', index=False)
         dc_ducts_count.to_excel(writer, sheet_name='DC Ducts (un.)', index=False)
-        dc_trenches_group.to_excel(writer, sheet_name='DC Trenches (un.)', index=False)
+        dc_trenches_group.to_excel(writer, sheet_name='DC Trenches (m)', index=False)
         pd.DataFrame(number_of_structures).to_excel(writer, sheet_name='Number of Structures', index=False)
 
     dest_folder = os.path.join(MAIN_DEST_FOLDER, project_name)
@@ -41,7 +41,7 @@ def load_to_excel(number_of_structures, processed_cable_data, project_name):
     dest_xlsx_path = os.path.join(dest_folder, filename)
     shutil.copy2(local_xlsx_path, dest_xlsx_path)
 
-    time.sleep(3)
+    time.sleep(1)
     local_size = os.path.getsize(local_xlsx_path)
     if not os.path.exists(dest_xlsx_path) or os.path.getsize(dest_xlsx_path) != local_size:
         raise RuntimeError(
@@ -56,7 +56,7 @@ def load_to_excel(number_of_structures, processed_cable_data, project_name):
     context = get_current_context()
     filename = context['dag_run'].conf.get("filename")
     if filename:
-        manifest_path = os.path.expanduser(Variable.get("WATCHER_MANIFEST"))
+        manifest_path = get_manifest_path()
         seen = set()
         if os.path.exists(manifest_path):
             with open(manifest_path) as f:

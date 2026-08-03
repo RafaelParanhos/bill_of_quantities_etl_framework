@@ -1,4 +1,4 @@
-from common.database import close_db_connection, get_db_connection
+from dags.common.database import close_db_connection, get_db_connection
 import pandas as pd
 
 def boq_transformations_structures(project_name):
