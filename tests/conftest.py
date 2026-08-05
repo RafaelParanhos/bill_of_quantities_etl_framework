@@ -3,7 +3,7 @@ import sys
 import pytest
 from airflow.models.dagbag import DagBag
 
-TEST_DIR = os.path.dirname(os.path.abpath(__file__))
+TEST_DIR = os.path.dirname(os.path.abspath(__file__))
 REPO_DIR = os.path.dirname(TEST_DIR)
 AIRFLOW_ROOT = os.path.join(REPO_DIR, 'dags')
 if AIRFLOW_ROOT not in sys.path:
