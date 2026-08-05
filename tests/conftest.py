@@ -1,8 +1,11 @@
 import os
 import sys
 import pytest
+from airflow.models.dagbag import DagBag
 
-AIRFLOW_ROOT = os.path.expanduser("~/airflow")
+TEST_DIR = os.path.dirname(os.path.abpath(__file__))
+REPO_DIR = os.path.dirname(TEST_DIR)
+AIRFLOW_ROOT = os.path.join(REPO_DIR, 'dags')
 if AIRFLOW_ROOT not in sys.path:
     sys.path.insert(0, AIRFLOW_ROOT)
 
@@ -20,3 +23,12 @@ def assert_row_matches():
             else:
                 assert actual_value == expected_value
     return _assert_row_matches
+
+DAGS_ROOT = os.path.join(os.pat.dirname(os.path.dirname(os.path.abspath(__file__))), '..', 'dags')
+DAGS_ROOT = os.path.normpath(DAGS_ROOT)
+
+@pytest.fixture()
+def dagbag():
+    return DagBag(dag_folder=DAGS_ROOT)
+
+
