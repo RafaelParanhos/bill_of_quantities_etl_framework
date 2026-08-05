@@ -24,7 +24,7 @@ def assert_row_matches():
                 assert actual_value == expected_value
     return _assert_row_matches
 
-DAGS_ROOT = os.path.join(os.pat.dirname(os.path.dirname(os.path.abspath(__file__))), '..', 'dags')
+DAGS_ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), '..', 'dags')
 DAGS_ROOT = os.path.normpath(DAGS_ROOT)
 
 @pytest.fixture()
