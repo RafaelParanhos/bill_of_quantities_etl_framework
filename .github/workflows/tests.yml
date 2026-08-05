@@ -17,6 +17,9 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
+      - name: Initialize Airflow database
+        run: airflow db migrate
+
       - name: Run tests
         working-directory: tests
         run: pytest --cov=dags --cov-report=term-missing
