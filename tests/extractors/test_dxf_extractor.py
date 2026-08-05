@@ -1,4 +1,4 @@
-from dags.extractors.dxf_extractor import convert_dwg_to_dxf, extract_data_from_dxf
+from extractors.dxf_extractor import convert_dwg_to_dxf, extract_data_from_dxf
 from unittest.mock import MagicMock
 import subprocess
 from pathlib import Path
@@ -14,10 +14,10 @@ def test_convert_dwg_to_dxf(tmp_path, monkeypatch, project_name):
 
     workdir = tmp_path / 'work'
 
-    monkeypatch.setattr("dags.extractors.dxf_extractor.get_current_context", lambda: {"run_id": "test_run"})
-    monkeypatch.setattr("dags.extractors.dxf_extractor.get_input_folder", lambda: str(dwg_folder))
-    monkeypatch.setattr("dags.extractors.dxf_extractor.get_workdir", lambda: str(workdir))
-    monkeypatch.setattr("dags.extractors.dxf_extractor.ODA_EXE", "/fake/oda/path")
+    monkeypatch.setattr("extractors.dxf_extractor.get_current_context", lambda: {"run_id": "test_run"})
+    monkeypatch.setattr("extractors.dxf_extractor.get_input_folder", lambda: str(dwg_folder))
+    monkeypatch.setattr("extractors.dxf_extractor.get_workdir", lambda: str(workdir))
+    monkeypatch.setattr("extractors.dxf_extractor.ODA_EXE", "/fake/oda/path")
     monkeypatch.setattr("shutil.which", lambda name: "/usr/bin/xvfb-run")
 
     def fake_subprocess_run(cmd, **kwargs):
@@ -37,10 +37,10 @@ def test_convert_dwg_to_dxf_no_file(tmp_path, monkeypatch, project_name):
 
     workdir = tmp_path / 'work'
 
-    monkeypatch.setattr("dags.extractors.dxf_extractor.get_current_context", lambda: {"run_id": "test_run"})
-    monkeypatch.setattr("dags.extractors.dxf_extractor.get_input_folder", lambda: str(dwg_folder))
-    monkeypatch.setattr("dags.extractors.dxf_extractor.get_workdir", lambda: str(workdir))
-    monkeypatch.setattr("dags.extractors.dxf_extractor.ODA_EXE", "/fake/oda/path")
+    monkeypatch.setattr("extractors.dxf_extractor.get_current_context", lambda: {"run_id": "test_run"})
+    monkeypatch.setattr("extractors.dxf_extractor.get_input_folder", lambda: str(dwg_folder))
+    monkeypatch.setattr("extractors.dxf_extractor.get_workdir", lambda: str(workdir))
+    monkeypatch.setattr("extractors.dxf_extractor.ODA_EXE", "/fake/oda/path")
 
     with pytest.raises(FileNotFoundError, match='DWG file not found'):
         convert_dwg_to_dxf(project_name)
@@ -53,10 +53,10 @@ def test_convert_dwg_to_dxf_ODA_fail(tmp_path, monkeypatch, project_name):
 
     workdir = tmp_path / 'work'
 
-    monkeypatch.setattr("dags.extractors.dxf_extractor.get_current_context", lambda: {"run_id": "test_run"})
-    monkeypatch.setattr("dags.extractors.dxf_extractor.get_input_folder", lambda: str(dwg_folder))
-    monkeypatch.setattr("dags.extractors.dxf_extractor.get_workdir", lambda: str(workdir))
-    monkeypatch.setattr("dags.extractors.dxf_extractor.ODA_EXE", "/fake/oda/path")
+    monkeypatch.setattr("extractors.dxf_extractor.get_current_context", lambda: {"run_id": "test_run"})
+    monkeypatch.setattr("extractors.dxf_extractor.get_input_folder", lambda: str(dwg_folder))
+    monkeypatch.setattr("extractors.dxf_extractor.get_workdir", lambda: str(workdir))
+    monkeypatch.setattr("extractors.dxf_extractor.ODA_EXE", "/fake/oda/path")
     monkeypatch.setattr("shutil.which", lambda name: "/usr/bin/xvfb-run")
 
     monkeypatch.setattr("subprocess.run", lambda *args, **kwargs: MagicMock(returncode=1, stdout="", stderr=""))
@@ -71,11 +71,11 @@ def test_convert_dwg_to_dxf_no_dxf_file(tmp_path, monkeypatch, project_name):
 
     workdir = tmp_path / 'work'
 
-    monkeypatch.setattr("dags.extractors.dxf_extractor.get_current_context", lambda: {"run_id": "test_run"})
-    monkeypatch.setattr("dags.extractors.dxf_extractor.get_input_folder", lambda: str(dwg_folder))
-    monkeypatch.setattr("dags.extractors.dxf_extractor.get_workdir", lambda: str(workdir))
+    monkeypatch.setattr("extractors.dxf_extractor.get_current_context", lambda: {"run_id": "test_run"})
+    monkeypatch.setattr("extractors.dxf_extractor.get_input_folder", lambda: str(dwg_folder))
+    monkeypatch.setattr("extractors.dxf_extractor.get_workdir", lambda: str(workdir))
     monkeypatch.setattr("shutil.which", lambda name: "/usr/bin/xvfb-run")
-    monkeypatch.setattr("dags.extractors.dxf_extractor.ODA_EXE", "/fake/oda/path")
+    monkeypatch.setattr("extractors.dxf_extractor.ODA_EXE", "/fake/oda/path")
 
     monkeypatch.setattr("subprocess.run", lambda *args, **kwargs: MagicMock(returncode=0, stdout="", stderr=""))
 

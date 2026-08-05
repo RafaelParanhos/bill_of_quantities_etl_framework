@@ -1,5 +1,5 @@
 import pytest
-from dags.common.database import get_db_connection, load_to_duckdb
+from common.database import get_db_connection, load_to_duckdb
 from unittest.mock import MagicMock
 import duckdb
 import os
@@ -105,8 +105,8 @@ def test_get_db_connection(monkeypatch):
     mock_get_connection = MagicMock(return_value=MagicMock(host="/some/base/path"))
     mock_duckdb_connection = MagicMock(return_value="fake_connection")
 
-    monkeypatch.setattr("dags.common.database.BaseHook.get_connection", mock_get_connection)
-    monkeypatch.setattr("dags.common.database.duckdb.connect", mock_duckdb_connection)
+    monkeypatch.setattr("common.database.BaseHook.get_connection", mock_get_connection)
+    monkeypatch.setattr("common.database.duckdb.connect", mock_duckdb_connection)
 
     result = get_db_connection(read_only=True)
 
@@ -119,7 +119,7 @@ def test_get_db_connection(monkeypatch):
     assert result == "fake_connection"
 
 def test_get_db_connection_read_only(tmp_path, monkeypatch):
-    monkeypatch.setattr("dags.common.database.BaseHook.get_connection", lambda conn_id: MagicMock(host=str(tmp_path)))
+    monkeypatch.setattr("common.database.BaseHook.get_connection", lambda conn_id: MagicMock(host=str(tmp_path)))
 
     conn = get_db_connection(read_only=False)
     conn.execute("CREATE TABLE t (x INT)")
@@ -131,7 +131,7 @@ def test_get_db_connection_read_only(tmp_path, monkeypatch):
     ro_conn.close()
 
 def test_load_to_duckdb_schema_creation(tmp_path, monkeypatch):
-    monkeypatch.setattr("dags.common.database.BaseHook.get_connection", lambda conn_id: MagicMock(host=str(tmp_path)))
+    monkeypatch.setattr("common.database.BaseHook.get_connection", lambda conn_id: MagicMock(host=str(tmp_path)))
 
     result = load_to_duckdb([],'test_project')
 
@@ -156,7 +156,7 @@ def test_load_to_duckdb_schema_creation(tmp_path, monkeypatch):
     assert result == 0
 
 def test_load_to_duckdb_row_insertion(tmp_path, monkeypatch, data1, data2, project_name, assert_row_matches):
-    monkeypatch.setattr("dags.common.database.BaseHook.get_connection", lambda conn_id: MagicMock(host=str(tmp_path)))
+    monkeypatch.setattr("common.database.BaseHook.get_connection", lambda conn_id: MagicMock(host=str(tmp_path)))
 
     data = [data1, data2]
     result = load_to_duckdb(data,project_name)
@@ -175,7 +175,7 @@ def test_load_to_duckdb_row_insertion(tmp_path, monkeypatch, data1, data2, proje
     assert len(test_table_df) == 2
 
 def test_load_to_duckdb_rewriting_tables(tmp_path, monkeypatch, data1, data2, data3, project_name, assert_row_matches):
-    monkeypatch.setattr("dags.common.database.BaseHook.get_connection", lambda conn_id: MagicMock(host=str(tmp_path)))
+    monkeypatch.setattr("common.database.BaseHook.get_connection", lambda conn_id: MagicMock(host=str(tmp_path)))
 
     data = [data1, data2]
     result = load_to_duckdb(data, project_name)
@@ -196,7 +196,7 @@ def test_load_to_duckdb_rewriting_tables(tmp_path, monkeypatch, data1, data2, da
     assert test_table_df[0]['project_name'] == project_name
 
 def test_load_to_duckdb_not_rewriting_tables(tmp_path, monkeypatch, data1, data2, data3, project_name, assert_row_matches):
-    monkeypatch.setattr("dags.common.database.BaseHook.get_connection", lambda conn_id: MagicMock(host=str(tmp_path)))
+    monkeypatch.setattr("common.database.BaseHook.get_connection", lambda conn_id: MagicMock(host=str(tmp_path)))
 
     data = [data1, data2]
     result = load_to_duckdb(data, project_name)

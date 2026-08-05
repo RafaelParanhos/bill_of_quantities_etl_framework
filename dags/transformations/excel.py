@@ -1,6 +1,6 @@
 import pandas as pd
 from datetime import datetime
-from dags.common.constants import get_workdir, get_main_dest_folder, get_manifest_path
+from common.constants import get_workdir, get_main_dest_folder, get_manifest_path
 import os
 import json
 from airflow.sdk import get_current_context, Variable

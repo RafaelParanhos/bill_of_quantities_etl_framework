@@ -1,5 +1,5 @@
-from dags.transformations.structures import boq_transformations_structures
-from dags.common.database import load_to_duckdb
+from transformations.structures import boq_transformations_structures
+from common.database import load_to_duckdb
 from unittest.mock import MagicMock
 import pytest
 
@@ -65,7 +65,7 @@ def test_structure_data():
     return [struct_data1, struct_data2, struct_data3, struct_data4, struct_data5, struct_data6, struct_data7, struct_data8]
 
 def test_boq_transformations_structures_break(tmp_path, monkeypatch, project_name, test_structure_data):
-    monkeypatch.setattr("dags.common.database.BaseHook.get_connection", lambda conn_id: MagicMock(host=str(tmp_path)))
+    monkeypatch.setattr("common.database.BaseHook.get_connection", lambda conn_id: MagicMock(host=str(tmp_path)))
 
     test_structure_data = test_structure_data[:5]
 
@@ -81,7 +81,7 @@ def test_boq_transformations_structures_break(tmp_path, monkeypatch, project_nam
     assert len(number_of_structures) == 1
 
 def test_boq_transformations_structures_different_lines(tmp_path, monkeypatch, project_name, test_structure_data):
-    monkeypatch.setattr("dags.common.database.BaseHook.get_connection", lambda conn_id: MagicMock(host=str(tmp_path)))
+    monkeypatch.setattr("common.database.BaseHook.get_connection", lambda conn_id: MagicMock(host=str(tmp_path)))
 
     test_structure_data = test_structure_data[3:-1]
 
@@ -98,7 +98,7 @@ def test_boq_transformations_structures_different_lines(tmp_path, monkeypatch, p
 
 
 def test_boq_transformations_structures(tmp_path, monkeypatch, project_name, test_structure_data):
-    monkeypatch.setattr("dags.common.database.BaseHook.get_connection", lambda conn_id: MagicMock(host=str(tmp_path)))
+    monkeypatch.setattr("common.database.BaseHook.get_connection", lambda conn_id: MagicMock(host=str(tmp_path)))
 
     for struct in test_structure_data:
         struct['project_name'] = project_name

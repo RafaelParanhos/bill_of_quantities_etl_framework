@@ -1,6 +1,6 @@
 import pandas as pd
 import json
-from dags.transformations.excel import load_to_excel
+from transformations.excel import load_to_excel
 import pytest
 from datetime import datetime
 from unittest.mock import MagicMock
@@ -45,9 +45,9 @@ def test_load_to_excel(tmp_path, monkeypatch, project_name, number_of_structures
     workdir = tmp_path / "workdir"
     dest_folder = tmp_path / "dest_folder"
 
-    monkeypatch.setattr("dags.transformations.excel.get_workdir", lambda: str(workdir))
-    monkeypatch.setattr("dags.transformations.excel.get_main_dest_folder", lambda: str(dest_folder))
-    monkeypatch.setattr("dags.transformations.excel.get_current_context", lambda: {"dag_run": MagicMock(conf={})})
+    monkeypatch.setattr("transformations.excel.get_workdir", lambda: str(workdir))
+    monkeypatch.setattr("transformations.excel.get_main_dest_folder", lambda: str(dest_folder))
+    monkeypatch.setattr("transformations.excel.get_current_context", lambda: {"dag_run": MagicMock(conf={})})
 
     load_to_excel(number_of_structures, cable_data, project_name)
 
@@ -98,10 +98,10 @@ def test_load_to_excel_manifest(tmp_path, monkeypatch, project_name, number_of_s
 
     filename = str(project_name) + " - BOQ.dwg"
 
-    monkeypatch.setattr("dags.transformations.excel.get_workdir", lambda: str(workdir))
-    monkeypatch.setattr("dags.transformations.excel.get_main_dest_folder", lambda: str(dest_folder))
-    monkeypatch.setattr("dags.transformations.excel.get_current_context", lambda: {"dag_run": MagicMock(conf={"filename": filename})})
-    monkeypatch.setattr("dags.transformations.excel.get_manifest_path", lambda: str(manifest_path))
+    monkeypatch.setattr("transformations.excel.get_workdir", lambda: str(workdir))
+    monkeypatch.setattr("transformations.excel.get_main_dest_folder", lambda: str(dest_folder))
+    monkeypatch.setattr("transformations.excel.get_current_context", lambda: {"dag_run": MagicMock(conf={"filename": filename})})
+    monkeypatch.setattr("transformations.excel.get_manifest_path", lambda: str(manifest_path))
 
     load_to_excel(number_of_structures, cable_data, project_name)
 

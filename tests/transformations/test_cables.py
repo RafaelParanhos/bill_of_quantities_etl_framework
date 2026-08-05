@@ -1,5 +1,5 @@
-from dags.transformations.cables import boq_transformations_cables
-from dags.common.database import load_to_duckdb
+from transformations.cables import boq_transformations_cables
+from common.database import load_to_duckdb
 from unittest.mock import MagicMock
 import pytest
 
@@ -116,7 +116,7 @@ def test_cable_data():
     return [cable_data1, cable_data2, cable_data3, cable_data4, cable_data5, cable_data6, cable_data7, cable_data8, cable_data9, cable_data10, cable_data11, cable_data12]
 
 def test_boq_transformations_cables_AC(tmp_path, monkeypatch, project_name, test_cable_data):
-    monkeypatch.setattr("dags.common.database.BaseHook.get_connection", lambda conn_id: MagicMock(host=str(tmp_path)))
+    monkeypatch.setattr("common.database.BaseHook.get_connection", lambda conn_id: MagicMock(host=str(tmp_path)))
 
     for cable in test_cable_data:
         cable['project_name'] = project_name
@@ -132,7 +132,7 @@ def test_boq_transformations_cables_AC(tmp_path, monkeypatch, project_name, test
     assert len(processed_data['AC Cables']) == 2
 
 def test_boq_transformations_cables_DC_cables(tmp_path, monkeypatch, project_name, test_cable_data):
-    monkeypatch.setattr("dags.common.database.BaseHook.get_connection", lambda conn_id: MagicMock(host=str(tmp_path)))
+    monkeypatch.setattr("common.database.BaseHook.get_connection", lambda conn_id: MagicMock(host=str(tmp_path)))
 
     for cable in test_cable_data:
         cable['project_name'] = project_name
@@ -147,7 +147,7 @@ def test_boq_transformations_cables_DC_cables(tmp_path, monkeypatch, project_nam
     assert len(processed_data['DC Cables']) == 2
 
 def test_boq_transformations_cables_DC_ducts(tmp_path, monkeypatch, project_name, test_cable_data):
-    monkeypatch.setattr("dags.common.database.BaseHook.get_connection", lambda conn_id: MagicMock(host=str(tmp_path)))
+    monkeypatch.setattr("common.database.BaseHook.get_connection", lambda conn_id: MagicMock(host=str(tmp_path)))
 
     for cable in test_cable_data:
         cable['project_name'] = project_name
@@ -162,7 +162,7 @@ def test_boq_transformations_cables_DC_ducts(tmp_path, monkeypatch, project_name
     assert len(processed_data['DC Ducts']) == 2
 
 def test_boq_transformations_cables_DC_trenches(tmp_path, monkeypatch, project_name, test_cable_data):
-    monkeypatch.setattr("dags.common.database.BaseHook.get_connection", lambda conn_id: MagicMock(host=str(tmp_path)))
+    monkeypatch.setattr("common.database.BaseHook.get_connection", lambda conn_id: MagicMock(host=str(tmp_path)))
 
     for cable in test_cable_data:
         cable['project_name'] = project_name
@@ -177,7 +177,7 @@ def test_boq_transformations_cables_DC_trenches(tmp_path, monkeypatch, project_n
     assert len(processed_data['DC Trenches']) == 2
 
 def test_boq_transformations_cables_longest_DC_cables(tmp_path, monkeypatch, project_name, test_cable_data):
-    monkeypatch.setattr("dags.common.database.BaseHook.get_connection", lambda conn_id: MagicMock(host=str(tmp_path)))
+    monkeypatch.setattr("common.database.BaseHook.get_connection", lambda conn_id: MagicMock(host=str(tmp_path)))
 
     for cable in test_cable_data:
         cable['project_name'] = project_name
@@ -192,7 +192,7 @@ def test_boq_transformations_cables_longest_DC_cables(tmp_path, monkeypatch, pro
     assert len(processed_data['AC Cables']) == 2
 
 def test_boq_transformations_cables_qtd_DC_ducts(tmp_path, monkeypatch, project_name, test_cable_data):
-    monkeypatch.setattr("dags.common.database.BaseHook.get_connection", lambda conn_id: MagicMock(host=str(tmp_path)))
+    monkeypatch.setattr("common.database.BaseHook.get_connection", lambda conn_id: MagicMock(host=str(tmp_path)))
 
     for cable in test_cable_data:
         cable['project_name'] = project_name
