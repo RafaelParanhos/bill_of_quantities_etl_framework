@@ -63,3 +63,6 @@ airflow-*.pid
 
 # Business/data files — local only
 data/
+
+
+vendor/*.deb
