@@ -16,11 +16,6 @@ def _load_manifest():
     with open(MANIFEST_PATH) as f:
         return set(json.load(f))
 
-def _save_manifest(seen):
-    os.makedirs(os.path.dirname(MANIFEST_PATH), exist_ok=True)
-    with open(MANIFEST_PATH, "w") as f:
-        json.dump(sorted(seen), f)
-
 @dag(
     dag_id="BOQ_Watcher_DAG",
     start_date=pendulum.datetime(2026, 7, 24),
