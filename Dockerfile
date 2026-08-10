@@ -22,3 +22,9 @@ WORKDIR /app
 COPY requirements.txt constraints.txt ./
 RUN pip install --no-cache-dir -r requirements.txt -c constraints.txt
 
+ARG AIRFLOW_UID=50000
+ENV AIRFLOW_HOME=/app/airflow_home
+RUN useradd --uid ${AIRFLOW_UID} --gid 0 --home-dir ${AIRFLOW_HOME} --create-home --shell /usr/sbin/nologin airflow \
+    && mkdir -p ${AIRFLOW_HOME}/logs \
+    && chown -R ${AIRFLOW_UID}:0 ${AIRFLOW_HOME} \
+    && chmod -R g+rwX ${AIRFLOW_HOME}

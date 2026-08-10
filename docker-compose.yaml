@@ -9,16 +9,23 @@ services:
       - postgres-data:/var/lib/postgresql/data
 
   airflow-init:
-    build: .
+    build:
+      context: .
+      args:
+        AIRFLOW_UID: ${AIRFLOW_UID:-50000}
     environment:
       AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://airflow:airflow@postgres/airflow
       AIRFLOW__CORE__FERNET_KEY: ${AIRFLOW_FERNET_KEY}
     depends_on:
       - postgres
     command: airflow db migrate
+    user: "${AIRFLOW_UID:-50000}:0"
 
   airflow-scheduler:
-    build: .
+    build:
+      context: .
+      args:
+        AIRFLOW_UID: ${AIRFLOW_UID:-50000}
     environment:
       AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://airflow:airflow@postgres/airflow
       AIRFLOW__CORE__DAGS_FOLDER: /app/dags
@@ -34,9 +41,13 @@ services:
       - "/mnt/c/Users/Usuario/Desktop/Pessoal/Data Engineering/Airflow/BOQ/Output:/app/data/Output"
       - /home/rafael_paranhos/airflow/data:/app/data/state
     command: airflow scheduler
+    user: "${AIRFLOW_UID:-50000}:0"
 
   airflow-api-server:
-    build: .
+    build:
+      context: .
+      args:
+        AIRFLOW_UID: ${AIRFLOW_UID:-50000}
     environment:
       AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://airflow:airflow@postgres/airflow
       AIRFLOW__CORE__DAGS_FOLDER: /app/dags
@@ -54,9 +65,13 @@ services:
     ports:
       - "8080:8080"
     command: airflow api-server
+    user: "${AIRFLOW_UID:-50000}:0"
 
   airflow-triggerer:
-    build: .
+    build:
+      context: .
+      args:
+        AIRFLOW_UID: ${AIRFLOW_UID:-50000}
     environment:
       AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://airflow:airflow@postgres/airflow
       AIRFLOW__CORE__DAGS_FOLDER: /app/dags
@@ -72,9 +87,13 @@ services:
       - "/mnt/c/Users/Usuario/Desktop/Pessoal/Data Engineering/Airflow/BOQ/Output:/app/data/Output"
       - /home/rafael_paranhos/airflow/data:/app/data/state
     command: airflow triggerer
+    user: "${AIRFLOW_UID:-50000}:0"
 
   airflow-dag-processor:
-    build: .
+    build:
+      context: .
+      args:
+        AIRFLOW_UID: ${AIRFLOW_UID:-50000}
     environment:
       AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://airflow:airflow@postgres/airflow
       AIRFLOW__CORE__DAGS_FOLDER: /app/dags
@@ -84,6 +103,7 @@ services:
     volumes:
       - ./dags:/app/dags
     command: airflow dag-processor
+    user: "${AIRFLOW_UID:-50000}:0"
 
 volumes:
   postgres-data:
