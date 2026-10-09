@@ -18,7 +18,7 @@ def boq_transformations_structures(project_name):
         condition1 = structure_df["Line"] != structure_df["Line"].shift()
 
         # Break in the Structure with no C type on the edges
-        condition2 = (abs(structure_df["Y"] - structure_df["Y"].shift()) > 37.5)
+        condition2 = (abs(structure_df["Y"] - structure_df["Y"].shift()) > 44.5)
 
         break_condition = condition1 | condition2
         structure_df['Group'] = break_condition.cumsum()
