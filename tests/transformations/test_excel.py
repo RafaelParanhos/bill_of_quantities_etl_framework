@@ -37,6 +37,11 @@ def cable_data():
         'Qtd. DC Ducts': [
             {'layer': 'EMF_bt_eletroduto_1S', 'count': 2},
             {'layer': 'EMF_bt_eletroduto_2S', 'count': 1}
+        ],
+        'AC Crossings': [
+            {'layer': 'EMF_bt_watercourse_ductbank_01xC', 'start_x': 21.0, 'start_y': 22.0, 'end_x': 23.0, 'end_y': 24.0, 'length': 25.0},
+            {'layer': 'EMF_bt_watercourse_ductbank_01xC', 'start_x': 26.0, 'start_y': 27.0, 'end_x': 28.0, 'end_y': 29.0, 'length': 30.0},
+            {'layer': 'EMF_bt_access_ductbank_04xC', 'start_x': 31.0, 'start_y': 32.0, 'end_x': 33.0, 'end_y': 34.0, 'length': 35.0}
         ]
     }
 
@@ -63,6 +68,7 @@ def test_load_to_excel(tmp_path, monkeypatch, project_name, number_of_structures
     DC_ducts_count = pd.read_excel(test_xlsx_path, sheet_name="DC Ducts (un.)").to_dict(orient="records")
     DC_trenches = pd.read_excel(test_xlsx_path, sheet_name="DC Trenches (m)").to_dict(orient="records")
     number_of_structures_dict = pd.read_excel(test_xlsx_path, sheet_name="Number of Structures").to_dict(orient="records")
+    AC_crossings = pd.read_excel(test_xlsx_path, sheet_name="AC Crossings (m)").to_dict(orient="records")
 
     for i in range(len(cable_data['AC Cables'])):
         assert_row_matches(cable_data['AC Cables'][i], AC_cables[i])
@@ -89,6 +95,10 @@ def test_load_to_excel(tmp_path, monkeypatch, project_name, number_of_structures
     assert len(DC_trenches) == 2
 
     assert_row_matches(number_of_structures[0], number_of_structures_dict[0])
+
+    for i in range(len(cable_data['AC Crossings'])):
+        assert_row_matches(cable_data['AC Crossings'][i], DC_trenches[i])
+    assert len(DC_trenches) == 2
 
 
 def test_load_to_excel_manifest(tmp_path, monkeypatch, project_name, number_of_structures, cable_data):
