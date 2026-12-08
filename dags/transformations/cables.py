@@ -13,8 +13,8 @@ def boq_transformations_cables(project_name):
             ("AC Cables", "layer LIKE 'EMF_bt_vala_btca_%xC'"),
             ("DC Cables", "layer = 'EMF_cabo_solar_negativo' OR layer = 'EMF_cabo_solar_positivo'"),
             ("DC Ducts", "layer LIKE 'EMF_bt_eletroduto_%S'"),
-            ("DC Trenches", "layer LIKE 'EMF%vala%'"),
-            ("AC Crossings", "layer LIKE 'EMF%ductbank%'")
+            ("DC Trenches", "layer LIKE 'EMF_vala%' OR layer LIKE 'EMF_DC_vala%'"),
+            ("AC Crossings", "layer LIKE 'EMF_bt_%ductbank%'")
         ]
 
         subsets = {}

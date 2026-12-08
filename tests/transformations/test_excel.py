@@ -27,7 +27,8 @@ def cable_data():
         ],
         'DC Trenches': [
             {'layer': 'EMF_vala_CC_1C', 'total_length': 70.1},
-            {'layer': 'EMF_vala_CC_2C', 'total_length': 40.0}
+            {'layer': 'EMF_vala_CC_2C', 'total_length': 40.0},
+            {'layer': 'EMF_DC_vala', 'total_length': 80.2},
         ],
         'Longest DC Cables': [
             {'layer': 'EMF_cabo_solar_positivo', 'start_x': 16.0, 'start_y': 17.0, 'end_x': 18.0, 'end_y': 19.0, 'length': 20.0},
@@ -39,9 +40,8 @@ def cable_data():
             {'layer': 'EMF_bt_eletroduto_2S', 'count': 1}
         ],
         'AC Crossings': [
-            {'layer': 'EMF_bt_watercourse_ductbank_01xC', 'start_x': 21.0, 'start_y': 22.0, 'end_x': 23.0, 'end_y': 24.0, 'length': 25.0},
-            {'layer': 'EMF_bt_watercourse_ductbank_01xC', 'start_x': 26.0, 'start_y': 27.0, 'end_x': 28.0, 'end_y': 29.0, 'length': 30.0},
-            {'layer': 'EMF_bt_access_ductbank_04xC', 'start_x': 31.0, 'start_y': 32.0, 'end_x': 33.0, 'end_y': 34.0, 'length': 35.0}
+            {'layer': 'EMF_bt_watercourse_ductbank_01xC', 'total_length': 90.0},
+            {'layer': 'EMF_bt_access_ductbank_04xC', 'total_length': 100.1}
         ]
     }
 
@@ -92,13 +92,13 @@ def test_load_to_excel(tmp_path, monkeypatch, project_name, number_of_structures
 
     for i in range(len(cable_data['DC Trenches'])):
         assert_row_matches(cable_data['DC Trenches'][i], DC_trenches[i])
-    assert len(DC_trenches) == 2
+    assert len(DC_trenches) == 3
 
     assert_row_matches(number_of_structures[0], number_of_structures_dict[0])
 
     for i in range(len(cable_data['AC Crossings'])):
-        assert_row_matches(cable_data['AC Crossings'][i], DC_trenches[i])
-    assert len(DC_trenches) == 2
+        assert_row_matches(cable_data['AC Crossings'][i], AC_crossings[i])
+    assert len(AC_crossings) == 2
 
 
 def test_load_to_excel_manifest(tmp_path, monkeypatch, project_name, number_of_structures, cable_data):

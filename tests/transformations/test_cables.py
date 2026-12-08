@@ -114,6 +114,15 @@ def test_cable_data():
     }
 
     cable_data13 = {
+        'layer': 'EMF_DC_vala',
+        'start_x': 36.1,
+        'start_y': 37.1,
+        'end_x': 38.1,
+        'end_y': 39.1,
+        'length': 40.1,
+    }
+
+    cable_data14 = {
         'layer': 'EMF_bt_watercourse_ductbank_01xC',
         'start_x': 41,
         'start_y': 42,
@@ -122,7 +131,7 @@ def test_cable_data():
         'length': 45,
     }
 
-    cable_data14 = {
+    cable_data15 = {
         'layer': 'EMF_bt_watercourse_ductbank_01xC',
         'start_x': 46,
         'start_y': 47,
@@ -131,7 +140,7 @@ def test_cable_data():
         'length': 50,
     }
 
-    cable_data15 = {
+    cable_data16 = {
         'layer': 'EMF_bt_access_ductbank_04xC',
         'start_x': 51,
         'start_y': 52,
@@ -140,7 +149,7 @@ def test_cable_data():
         'length': 55,
     }
 
-    return [cable_data1, cable_data2, cable_data3, cable_data4, cable_data5, cable_data6, cable_data7, cable_data8, cable_data9, cable_data10, cable_data11, cable_data12, cable_data13, cable_data14, cable_data15]
+    return [cable_data1, cable_data2, cable_data3, cable_data4, cable_data5, cable_data6, cable_data7, cable_data8, cable_data9, cable_data10, cable_data11, cable_data12, cable_data13, cable_data14, cable_data15, cable_data16]
 
 def test_boq_transformations_cables_AC(tmp_path, monkeypatch, project_name, test_cable_data):
     monkeypatch.setattr("common.database.BaseHook.get_connection", lambda conn_id: MagicMock(host=str(tmp_path)))
@@ -199,9 +208,10 @@ def test_boq_transformations_cables_DC_trenches(tmp_path, monkeypatch, project_n
 
     processed_data = boq_transformations_cables(project_name)
 
-    assert processed_data['DC Trenches'][0]['total_length'] == pytest.approx(test_cable_data[9]['length'] + test_cable_data[10]['length'])
-    assert processed_data['DC Trenches'][1]['total_length'] == pytest.approx(test_cable_data[11]['length'])
-    assert len(processed_data['DC Trenches']) == 2
+    assert processed_data['DC Trenches'][0]['total_length'] == pytest.approx(test_cable_data[12]['length'])
+    assert processed_data['DC Trenches'][1]['total_length'] == pytest.approx(test_cable_data[9]['length'] + test_cable_data[10]['length'])
+    assert processed_data['DC Trenches'][2]['total_length'] == pytest.approx(test_cable_data[11]['length'])
+    assert len(processed_data['DC Trenches']) == 3
 
 def test_boq_transformations_cables_longest_DC_cables(tmp_path, monkeypatch, project_name, test_cable_data):
     monkeypatch.setattr("common.database.BaseHook.get_connection", lambda conn_id: MagicMock(host=str(tmp_path)))
@@ -216,7 +226,7 @@ def test_boq_transformations_cables_longest_DC_cables(tmp_path, monkeypatch, pro
 
     assert processed_data['Longest DC Cables'][0]['length'] == pytest.approx(test_cable_data[5]['length'])
     assert processed_data['Longest DC Cables'][2]['length'] == pytest.approx(test_cable_data[3]['length'])
-    assert len(processed_data['AC Cables']) == 2
+    assert len(processed_data['Longest DC Cables']) == 3
 
 def test_boq_transformations_cables_qtd_DC_ducts(tmp_path, monkeypatch, project_name, test_cable_data):
     monkeypatch.setattr("common.database.BaseHook.get_connection", lambda conn_id: MagicMock(host=str(tmp_path)))
@@ -240,10 +250,10 @@ def test_boq_transformations_cables_qtd_DC_ducts(tmp_path, monkeypatch, project_
 
     assert processed_data['Qtd. DC Ducts'][0]['count'] == pytest.approx(count1)
     assert processed_data['Qtd. DC Ducts'][1]['count'] == pytest.approx(count2)
-    assert len(processed_data['AC Cables']) == 2
+    assert len(processed_data['Qtd. DC Ducts']) == 2
 
 
-def test_boq_transformations_cables_qtd_AC_crossings(tmp_path, monkeypatch, project_name, test_cable_data):
+def test_boq_transformations_crosings_AC(tmp_path, monkeypatch, project_name, test_cable_data):
     monkeypatch.setattr("common.database.BaseHook.get_connection", lambda conn_id: MagicMock(host=str(tmp_path)))
 
     for cable in test_cable_data:
@@ -253,18 +263,10 @@ def test_boq_transformations_cables_qtd_AC_crossings(tmp_path, monkeypatch, proj
     assert result == 0
 
     processed_data = boq_transformations_cables(project_name)
+    print(processed_data)
 
-    count1 = 0
-    count2 = 0
-
-    for cable in test_cable_data:
-        if cable['layer'] == 'SEMF_bt_watercourse_ductbank_01xC':
-            count1 += 1
-        elif cable['layer'] == 'EMF_bt_access_ductbank_04xC':
-            count2 += 1
-
-    assert processed_data['AC Crossings'][0]['count'] == pytest.approx(count1)
-    assert processed_data['AC Crossings'][1]['count'] == pytest.approx(count2)
-    assert len(processed_data['AC Cables']) == 2
+    assert processed_data['AC Crossings'][0]['total_length'] == pytest.approx(test_cable_data[15]['length'])
+    assert processed_data['AC Crossings'][1]['total_length'] == pytest.approx(test_cable_data[13]['length'] + test_cable_data[14]['length'])
+    assert len(processed_data['AC Crossings']) == 2
 
 

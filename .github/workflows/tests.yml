@@ -22,4 +22,4 @@ jobs:
 
       - name: Run tests
         working-directory: tests
-        run: pytest --cov=dags --cov-report=term-missing
+        run: pytest --cov=../dags --cov-report=term-missing
