@@ -5,7 +5,7 @@ def boq_transformations_cables(project_name):
     conn = get_db_connection(read_only=True)
     try:
         cable_data = conn.sql(
-            "SELECT layer, start_x, start_y, end_x, end_y, length FROM cad_entities WHERE project_name= ? AND (layer ILIKE '%vala%' OR layer ILIKE '%cabo%' OR layer ILIKE '%eletroduto%')",
+            "SELECT layer, start_x, start_y, end_x, end_y, length FROM cad_entities WHERE project_name= ? AND (layer ILIKE '%vala%' OR layer ILIKE '%cabo%' OR layer ILIKE '%eletroduto%' OR layer ILIKE '%ductbank%')",
             params=[project_name],
         )
 
@@ -13,7 +13,8 @@ def boq_transformations_cables(project_name):
             ("AC Cables", "layer LIKE 'EMF_bt_vala_btca_%xC'"),
             ("DC Cables", "layer = 'EMF_cabo_solar_negativo' OR layer = 'EMF_cabo_solar_positivo'"),
             ("DC Ducts", "layer LIKE 'EMF_bt_eletroduto_%S'"),
-            ("DC Trenches", "layer LIKE 'EMF_vala_CC_%C'")
+            ("DC Trenches", "layer LIKE 'EMF%vala%'"),
+            ("AC Crossings", "layer LIKE 'EMF%ductbank%'")
         ]
 
         subsets = {}

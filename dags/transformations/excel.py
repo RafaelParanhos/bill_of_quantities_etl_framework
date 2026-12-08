@@ -19,6 +19,7 @@ def load_to_excel(number_of_structures, processed_cable_data, project_name):
     dc_ducts_group = pd.DataFrame(processed_cable_data['DC Ducts'])
     dc_ducts_count = pd.DataFrame(processed_cable_data['Qtd. DC Ducts'])
     dc_trenches_group = pd.DataFrame(processed_cable_data['DC Trenches'])
+    crossings_group = pd.DataFrame(processed_cable_data['AC Crossings'])
 
     date = datetime.now().strftime("%d.%m.%Y")
     filename = f"{project_name} - BOQ - {date}.xlsx"
@@ -29,6 +30,7 @@ def load_to_excel(number_of_structures, processed_cable_data, project_name):
 
     with pd.ExcelWriter(local_xlsx_path) as writer:
         ac_cables_group.to_excel(writer, sheet_name='AC Cables (m)', index=False)
+        crossings_group.to_excel(writer, sheet_name='AC Crossings (m)', index=False)
         dc_cables_group.to_excel(writer, sheet_name='DC Cables (m)', index=False)
         longest_DC_cables.to_excel(writer, sheet_name='Longest DC Cables (m)', index=False)
         dc_ducts_group.to_excel(writer, sheet_name='DC Ducts (m)', index=False)
